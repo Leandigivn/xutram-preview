@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ba cánh cửa — Vân Trầm vòng đầu</title>
+<link rel="icon" href="assets/img/logo-03-s.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F7F3EC;--sand:#EDE5D8;--wood:#775641;--char:#292521;--ink:#1B1815;--red:#98382E;--gold:#C9A27A;--mute:#7A6E63;
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--char);font:300 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img,video{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1380px;margin:0 auto;padding:0 48px}
+.kicker{font:500 11px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase}
+.link{display:inline-flex;align-items:center;gap:14px;font:500 13px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.link i{display:block;width:44px;height:1px;background:currentColor;transition:width .4s}
+.link:hover i{width:70px}
+/* SECTION HEAD */
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:60px}
+.sh h2{font:300 clamp(44px,5.6vw,88px)/.95 var(--serif);letter-spacing:-.02em}
+.sh h2 em{font-style:italic;color:var(--wood)}
+.sh p{max-width:380px;color:var(--mute);font-size:15px}
+.sh .kicker{color:var(--red);display:block;margin-bottom:22px}
+
+/* 02 DOORS — accordion */
+.doors-sec{padding:130px 0 110px}
+.doors{display:flex;gap:14px;height:640px}
+.door{position:relative;flex:1;overflow:hidden;border-radius:6px;color:var(--ivory);transition:flex 1s cubic-bezier(.16,.8,.2,1);cursor:pointer;min-width:0}
+.door:hover,.door.open{flex:2.3}
+.doors:hover .door.open:not(:hover){flex:1}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.16,.8,.2,1)}
+.door:hover img{transform:scale(1.05)}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,24,21,.1),rgba(27,24,21,.2) 40%,rgba(27,24,21,.88))}
+.door .c{position:absolute;left:34px;right:34px;bottom:34px;z-index:2}
+.door .n{font:italic 400 18px var(--serif);color:#e9d3b8}
+.door h3{font:300 clamp(38px,3.6vw,58px)/1 var(--serif);margin:6px 0 0;white-space:nowrap}
+.door .more{max-height:0;opacity:0;overflow:hidden;transition:max-height .9s cubic-bezier(.16,.8,.2,1),opacity .6s,margin .6s}
+.door:hover .more,.door.open .more{max-height:260px;opacity:1;margin-top:16px}
+.doors:hover .door.open:not(:hover) .more{max-height:0;opacity:0;margin-top:0}
+.door .more p{font-size:15px;color:#e8dfd3;max-width:420px}
+.door .more ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:16px 0 20px}
+.door .more li{font-size:12px;padding:6px 12px;border:1px solid rgba(247,243,236,.35);border-radius:20px}
+.door:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(max-width:1100px){
+  .doors{flex-direction:column;height:auto}
+  .door,.door:hover,.door.open{flex:none;min-height:330px}
+  .door .more,.door:hover .more,.door.open .more,.doors:hover .door.open:not(:hover) .more{max-height:none;opacity:1;margin-top:12px}
+}
+@media(max-width:640px){
+  .wrap{padding:0 20px}
+  .doors-sec{padding:64px 0}
+  .sh{flex-direction:column;align-items:flex-start;gap:20px;margin-bottom:36px}
+  .door .c{left:22px;right:22px;bottom:22px}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="doors-sec" id="khoi-2"><div class="wrap">
+  <div class="sh"><div><span class="kicker">Ba cánh cửa</span><h2>Bước vào thế giới <em>trầm</em><br>theo cách của bạn</h2></div><p>Ba lối vào ngang hàng, nối với nhau. Không cần đọc hết mới được mua — và không cần mua mới được hiểu.</p></div>
+  <div class="doors">
+    <a href="b.html#khoi-3" class="door open"><img src="assets/img/gen-resin-macro.jpg" alt="Cận cảnh vân dầu trầm trong thớ gỗ dó"><div class="c"><span class="n">i — Thư viện mở</span><h3>Hiểu trầm</h3><div class="more"><p>Kiến thức có hệ thống, có nguồn — từ cây dó bầu đến cách tự đánh giá một miếng trầm.</p><ul><li>Nền tảng</li><li>Nhận biết</li><li>Hiểu đúng</li><li>Đời sống</li><li>Làng nghề</li><li>Hỏi đáp</li></ul><span class="link">Vào thư viện <i></i></span></div></div></a>
+    <a href="b.html#khoi-5" class="door"><img src="assets/img/guest-group.jpg" alt="Khách cùng thưởng hương tại không gian Xứ Trầm"><div class="c"><span class="n">ii — Con người &amp; nơi chốn</span><h3>Trải nghiệm</h3><div class="more"><p>Thưởng hương, phối vòng, gặp nghệ nhân, về làng nghề. Miễn phí, đăng ký đơn giản.</p><ul><li>Thưởng hương</li><li>Phối vòng</li><li>Gặp nghệ nhân</li><li>Tham quan</li></ul><span class="link">Chọn hoạt động <i></i></span></div></div></a>
+    <a href="b.html#khoi-6" class="door"><img src="assets/img/p-combo-annhien.jpg" alt="Bộ quà An Nhiên trong không gian thưởng trà"><div class="c"><span class="n">iii — Trong đời sống</span><h3>Chọn trầm</h3><div class="more"><p>Sản phẩm có giá rõ, mua ngay. Sản phẩm độc bản có người hiểu nghề tư vấn.</p><ul><li>Nhang &amp; nụ</li><li>Vòng</li><li>Trầm cảnh</li><li>Quà tặng</li></ul><span class="link">Vào cửa hàng <i></i></span></div></div></a>
+  </div>
+</div></section>
+</main>
+<script>
+  const doors = [...document.querySelectorAll('.door')];
+  doors.forEach(door => {
+    const openDoor = () => doors.forEach(item => item.classList.toggle('open', item === door));
+    door.addEventListener('mouseenter', openDoor);
+    door.addEventListener('focus', openDoor);
+  });
+</script>
+</body>
+</html>

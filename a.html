@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="vi" data-direction="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xứ Trầm — Hiểu trầm · Cảm trầm · Chọn trầm (Direction A · Thớ Gỗ)</title>
+<link rel="icon" href="assets/img/logo-03-s.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#F7F3EC; --paper:#F2ECE1; --line:#DDD3C3; --wood:#775641; --wood-2:#9A7A62; --char:#292521; --red:#98382E; --mute:#6E6258;
+  --serif:"Newsreader",Georgia,serif; --sans:"Be Vietnam Pro",system-ui,sans-serif;
+  --w:1320px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--ivory);color:var(--char);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .47 0 0 0 0 .34 0 0 0 0 .25 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 40px;position:relative;z-index:1}
+.serif{font-family:var(--serif)}
+.eyebrow{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.num{font:italic 400 15px var(--serif);color:var(--wood)}
+.rule{height:1px;background:var(--line)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:2px;font:500 14px var(--sans);cursor:pointer;border:1px solid var(--char);transition:.25s}
+.btn-dark{background:var(--char);color:var(--ivory)}.btn-dark:hover{background:var(--red);border-color:var(--red)}
+.btn-line{background:transparent}.btn-line:hover{background:var(--char);color:var(--ivory)}
+.btn-red{background:var(--red);border-color:var(--red);color:#fff}.btn-red:hover{background:var(--char);border-color:var(--char)}
+.arrow{transition:transform .25s}a:hover .arrow,button:hover .arrow{transform:translateX(4px)}
+.cap{font:italic 400 13px/1.45 var(--serif);color:var(--mute)}
+.cap b{font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--wood);font-style:normal;margin-right:8px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.is-in{opacity:1;transform:none}
+
+/* ===== HEADER ===== */
+.util{position:relative;z-index:2;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+.util .wrap{display:flex;justify-content:space-between;height:36px;align-items:center}
+.util nav{display:flex;gap:22px}.util a:hover{color:var(--red)}
+header.main{position:sticky;top:0;z-index:50;background:rgba(247,243,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.main .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:44px;height:44px}
+.brand span{font:500 26px/1 var(--serif);letter-spacing:-.01em}
+.brand small{display:block;font:500 9.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--wood);margin-top:6px}
+.pillars{display:flex;gap:38px;font:500 15px var(--sans)}
+.pillars a{position:relative;padding:6px 0}
+.pillars a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--red);transition:right .3s}
+.pillars a:hover::after{right:0}
+.pillars a i{font:italic 400 13px var(--serif);color:var(--wood);margin-right:6px}
+.tools{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;border:0;background:none;cursor:pointer;border-radius:50%;position:relative}
+.icon-btn:hover{background:var(--paper)}
+.count{position:absolute;top:4px;right:2px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;font:600 10px/17px var(--sans);text-align:center}
+.count.bump{animation:bump .4s}@keyframes bump{50%{transform:scale(1.4)}}
+.shop{padding:10px 18px}
+.burger{display:none}
+
+/* ===== 01 HERO ===== */
+.hero{padding:56px 0 90px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:end}
+.hero-meta{display:flex;gap:18px;align-items:center;margin-bottom:38px}
+.hero-meta .rule{flex:1}
+.hero h1{font:300 clamp(56px,7.4vw,112px)/.95 var(--serif);letter-spacing:-.035em}
+.hero h1 > span{display:block}
+.hero h1 em{font-style:italic;font-weight:300;color:var(--wood)}
+.hero h1 .dot{color:var(--red)}
+.hero .lede{max-width:520px;font:400 19px/1.6 var(--serif);color:#4a4038;margin:34px 0 40px}
+.hero .lede strong{font-weight:500;color:var(--char)}
+.entries{border-top:1px solid var(--char)}
+.entries a{display:grid;grid-template-columns:48px 1fr auto;align-items:center;padding:17px 0;border-bottom:1px solid var(--line);transition:padding .3s,background .3s}
+.entries a:hover{padding-left:12px;background:linear-gradient(90deg,var(--paper),transparent)}
+.entries b{font:500 19px var(--serif)}
+.entries small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.entries .arrow{font-size:20px;color:var(--red)}
+.hero-figure{position:relative}
+.hero-figure .main-img{aspect-ratio:4/5;overflow:hidden;background:var(--paper)}
+.hero-figure .main-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:slowzoom 18s ease-out forwards}
+@keyframes slowzoom{to{transform:scale(1)}}
+.hero-figure .inset{position:absolute;left:-70px;bottom:90px;width:210px;border:8px solid var(--ivory);box-shadow:0 20px 50px rgba(41,37,33,.18)}
+.hero-figure .inset img{aspect-ratio:3/4;object-fit:cover}
+.hero-figure figcaption{margin-top:14px;display:flex;justify-content:space-between;gap:20px}
+.stamp{position:absolute;z-index:3;top:-26px;right:-26px;width:118px;height:118px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;font:500 10px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;animation:spin 40s linear infinite}
+.stamp svg{position:absolute;inset:0}
+.stamp strong{font:italic 400 26px/1 var(--serif);letter-spacing:0;text-transform:none;display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stamp > *{animation:spin 40s linear infinite reverse}
+
+/* ===== Section heading ===== */
+.sec{padding:110px 0;position:relative}
+.sec-head{display:grid;grid-template-columns:140px 1fr auto;gap:30px;align-items:end;margin-bottom:56px;padding-bottom:22px;border-bottom:1px solid var(--char)}
+.sec-head .no{font:300 64px/0.8 var(--serif);color:var(--wood-2)}
+.sec-head h2{font:400 clamp(34px,4vw,54px)/1.05 var(--serif);letter-spacing:-.02em}
+.sec-head h2 em{color:var(--wood)}
+.sec-head p{max-width:360px;color:var(--mute);font-size:14.5px}
+
+/* ===== 02 DOORS ===== */
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.door{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);transition:transform .4s,box-shadow .4s}
+.door:hover{transform:translateY(-6px);box-shadow:0 26px 60px -30px rgba(41,37,33,.4)}
+.door .ph{aspect-ratio:4/3;overflow:hidden;position:relative}
+.door .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.door:hover .ph img{transform:scale(1.06)}
+.door .ph .tag{position:absolute;left:16px;top:16px;background:var(--ivory);padding:6px 10px;font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.door .bd{padding:28px 28px 30px;display:flex;flex-direction:column;flex:1}
+.door h3{font:400 34px/1 var(--serif);letter-spacing:-.02em;margin:8px 0 12px}
+.door p{color:var(--mute);font-size:14.5px}
+.door ul{list-style:none;margin:20px 0 26px;columns:2;column-gap:18px;font-size:13.5px}
+.door li{padding:6px 0;border-top:1px dotted var(--line);break-inside:avoid}
+.door li::before{content:"— ";color:var(--red)}
+.door .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font:500 14px var(--sans);padding-top:18px;border-top:1px solid var(--line)}
+.door .go .arrow{color:var(--red)}
+
+/* ===== 03 SEARCH ===== */
+.search-sec{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.search-sec .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:70px;align-items:start}
+.search-sec h2{font:300 clamp(40px,4.6vw,64px)/1.02 var(--serif);letter-spacing:-.03em;margin:18px 0 22px}
+.search-sec h2 em{color:var(--red)}
+.sbox{position:relative}
+.sfield{position:relative;display:flex;align-items:center;border-bottom:2px solid var(--char);padding:8px 0}
+.sfield input{flex:1;border:0;background:transparent;outline:0;font:400 26px var(--serif);padding:10px 0;position:relative;z-index:1}
+.sfield .ph{position:absolute;left:0;top:50%;transform:translateY(-50%);font:italic 300 26px var(--serif);color:#a99a8a;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 140px)}
+.sfield .ph.in{animation:phin .6s ease}
+@keyframes phin{from{opacity:0;transform:translateY(-30%)}}
+.sfield button{border:0;background:var(--char);color:var(--ivory);padding:12px 20px;cursor:pointer;font:500 14px var(--sans)}
+.sfield button:hover{background:var(--red)}
+.scope{display:flex;gap:16px;margin-top:14px;font-size:12.5px;color:var(--mute)}
+.scope span::before{content:"●";color:var(--red);margin-right:6px;font-size:8px;vertical-align:2px}
+.sres{position:absolute;left:0;right:0;top:calc(100% + 10px);background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px -20px rgba(0,0,0,.25);z-index:20;display:grid;grid-template-columns:repeat(3,1fr)}
+.sr-group{padding:18px;border-right:1px solid var(--line)}.sr-group:last-child{border:0}
+.sr-h{font:600 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:10px;display:flex;justify-content:space-between}
+.sr-i{display:block;padding:8px 0;border-top:1px solid var(--paper);font:400 15px/1.3 var(--serif)}.sr-i:hover{color:var(--red)}
+.sr-i small{display:block;font:400 11.5px var(--sans);color:var(--mute);margin-top:3px}
+.sr-none{font-size:13px;color:var(--mute)}
+.chips{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.chip{display:block;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:16px 20px 16px 0;cursor:pointer;font:400 17px/1.35 var(--serif);transition:color .2s,padding .3s}
+.chip:nth-child(odd){border-right:1px solid var(--line)}.chip:nth-child(even){padding-left:20px}
+.chip span{display:block;font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--wood);margin-bottom:6px}
+.chip:hover{color:var(--red)}
+.trust-legend{margin-top:34px;background:var(--ivory);border:1px solid var(--line);padding:22px 24px}
+.trust-legend h4{font:500 17px var(--serif);margin-bottom:12px}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;font-size:12.5px;color:var(--mute)}
+.legend div b{display:flex;align-items:center;gap:8px;font:600 12px var(--sans);color:var(--char);margin-bottom:4px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+/* ===== 04 STORY ===== */
+.story-intro{display:grid;grid-template-columns:1.2fr 1fr;gap:70px;align-items:center;margin-bottom:80px}
+.story-intro blockquote{font:300 clamp(30px,3.4vw,46px)/1.2 var(--serif);letter-spacing:-.02em}
+.story-intro blockquote em{color:var(--wood)}
+.story-intro p{color:var(--mute);font-size:15.5px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--char)}
+.step{padding:28px 30px 0 0;position:relative}
+.step + .step{padding-left:30px;border-left:1px solid var(--line)}
+.step .q{font:italic 400 14px var(--serif);color:var(--red);margin:14px 0 8px}
+.step h3{font:400 28px/1.1 var(--serif);margin-bottom:12px}
+.step p{font-size:14.5px;color:var(--mute);margin-bottom:22px}
+.step .ph{aspect-ratio:5/4;overflow:hidden}
+.step .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.9);transition:filter .6s,transform 1s}
+.step:hover .ph img{filter:saturate(1.1);transform:scale(1.03)}
+.step .cap{margin-top:10px}
+.evidence{margin-top:80px;display:grid;grid-template-columns:300px 1fr;gap:50px;align-items:center;padding:36px;background:#fff;border:1px solid var(--line)}
+.evidence h4{font:400 26px/1.15 var(--serif);margin:10px 0}
+.evidence p{font-size:14px;color:var(--mute)}
+.evidence .row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.evidence .row figure img{aspect-ratio:4/3;object-fit:cover;width:100%;border:1px solid var(--line)}
+.evidence .row figcaption{font-size:11.5px;color:var(--mute);margin-top:6px;line-height:1.4}
+
+/* ===== 05 EXPERIENCE ===== */
+.exp{background:var(--char);color:var(--ivory)}
+.exp .sec-head{border-color:rgba(247,243,236,.5)}
+.exp .sec-head .no{color:#6b5a4c}.exp .sec-head h2 em{color:#d2b394}.exp .sec-head p{color:#b8ab9c}
+.exp-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:50px}
+.sched{border-top:1px solid rgba(247,243,236,.25)}
+.sched-row{display:grid;grid-template-columns:150px 1fr auto;gap:26px;align-items:center;padding:20px 0;border-bottom:1px solid rgba(247,243,236,.14);transition:background .3s}
+.sched-row:hover{background:rgba(255,255,255,.03)}
+.sched-row img{width:150px;aspect-ratio:4/3;object-fit:cover}
+.sched-row h3{font:400 26px/1.1 var(--serif);margin-bottom:6px}
+.sched-row p{font-size:14px;color:#b8ab9c}
+.sched-row .where{font-size:12px;color:#d2b394;margin-top:8px;letter-spacing:.04em}
+.free{display:inline-block;font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;border:1px solid #d2b394;color:#d2b394;padding:6px 10px;border-radius:20px;margin-bottom:10px}
+.sched-row .btn{border-color:rgba(247,243,236,.5);color:var(--ivory);padding:10px 16px;font-size:13px}
+.sched-row .btn:hover{background:var(--ivory);color:var(--char)}
+.places{background:#332d28;padding:30px}
+.route{position:relative;margin:10px 0 26px;padding-left:28px}
+.route::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:1px;background:repeating-linear-gradient(#d2b394 0 4px,transparent 4px 9px)}
+.route li{list-style:none;position:relative;padding:12px 0}
+.route li::before{content:"";position:absolute;left:-27px;top:18px;width:13px;height:13px;border-radius:50%;background:var(--char);border:2px solid #d2b394}
+.route li.home::before{background:var(--red);border-color:var(--red)}
+.route b{font:400 21px var(--serif);display:block}
+.route span{font-size:13px;color:#b8ab9c}
+.route small{display:block;font-size:11.5px;color:#8f8275;margin-top:2px}
+.places form{display:grid;gap:10px;border-top:1px solid rgba(247,243,236,.15);padding-top:22px}
+.places h4{font:400 22px var(--serif);margin-bottom:6px}
+.places input,.places select{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(247,243,236,.3);padding:10px 0;color:var(--ivory);outline:0}
+.places select option{color:var(--char)}
+.places input::placeholder{color:#8f8275}
+.places .btn{margin-top:10px;justify-content:center}
+.places .note{font-size:11.5px;color:#8f8275}
+
+/* ===== 06 PRODUCTS ===== */
+.need-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px;align-items:center}
+.need-bar > span{font:italic 400 16px var(--serif);color:var(--mute);margin-right:10px}
+.need{border:1px solid var(--line);background:#fff;padding:9px 16px;border-radius:30px;font-size:13.5px;cursor:pointer;transition:.2s}
+.need:hover{border-color:var(--char)}.need.on{background:var(--char);color:var(--ivory);border-color:var(--char)}
+.shop-grid{display:grid;grid-template-columns:3fr 1fr;gap:28px}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pcard{display:flex;flex-direction:column}
+.pcard .ph{aspect-ratio:1;overflow:hidden;background:var(--paper);position:relative}
+.pcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.pcard:hover .ph img{transform:scale(1.05)}
+.pcard .line{font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--wood);margin:14px 0 4px}
+.pcard h3{font:400 20px/1.2 var(--serif)}
+.pcard .spec{font-size:12.5px;color:var(--mute);margin-top:3px}
+.pcard .pr{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pcard .price{font:500 17px var(--sans)}
+.pcard .price small{font-size:11px;color:var(--mute);font-weight:400}
+.pcard .add{border:1px solid var(--char);background:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;transition:.2s}
+.pcard .add:hover{background:var(--red);border-color:var(--red);color:#fff}
+.pcard .consult{font-size:13px;color:var(--red);font-weight:500}
+.advice{background:var(--wood);color:var(--ivory);padding:30px;display:flex;flex-direction:column}
+.advice h3{font:400 28px/1.1 var(--serif);margin:12px 0}
+.advice p{font-size:14px;color:#eadccd;margin-bottom:20px}
+.advice img{margin:auto 0 20px;aspect-ratio:4/3;object-fit:cover}
+.advice .btn{border-color:var(--ivory);color:var(--ivory);justify-content:center}.advice .btn:hover{background:var(--ivory);color:var(--char)}
+.price-note{margin-top:22px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between}
+
+/* ===== 07 MORE ===== */
+.mag{display:grid;grid-template-columns:1.3fr 1fr;gap:50px}
+.feature .ph{aspect-ratio:16/10;overflow:hidden;position:relative}
+.feature .ph video{width:100%;height:100%;object-fit:cover}
+.feature .play{position:absolute;left:24px;bottom:24px;background:var(--ivory);padding:10px 16px;font:500 13px var(--sans);display:flex;gap:10px;align-items:center}
+.feature h3{font:400 34px/1.1 var(--serif);margin:18px 0 8px;letter-spacing:-.02em}
+.feature p{color:var(--mute)}
+.alist a{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.alist a:first-child{padding-top:0}
+.alist img{aspect-ratio:1;object-fit:cover;width:120px}
+.alist .c{font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.alist h4{font:400 21px/1.25 var(--serif);margin:6px 0}
+.alist a:hover h4{color:var(--wood)}
+.alist small{font-size:12px;color:var(--mute)}
+.alist .meta{font-size:11.5px;color:var(--mute)}
+
+/* ===== FOOTER ===== */
+footer{background:#1f1b18;color:#cfc3b5;padding:80px 0 120px;position:relative;z-index:1}
+.f-top{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:40px;padding-bottom:50px;border-bottom:1px solid #3a332d}
+.f-top img{width:72px;margin-bottom:18px}
+.f-top p{font:300 21px/1.4 var(--serif);color:var(--ivory)}
+.f-top h5{font:600 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#8f8275;margin-bottom:16px}
+.f-top a{display:block;padding:5px 0;font-size:14px}.f-top a:hover{color:#fff}
+.f-bot{display:flex;justify-content:space-between;padding-top:24px;font-size:12px;color:#8f8275}
+
+.xt-toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-140%);background:var(--char);color:var(--ivory);padding:12px 20px;font-size:13.5px;z-index:9999;transition:transform .4s cubic-bezier(.2,.8,.2,1);border-left:3px solid var(--red)}
+.xt-toast.show{transform:translate(-50%,0)}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:1080px){
+  .pillars{display:none}.burger{display:grid}
+  header.main .wrap{grid-template-columns:auto 1fr}
+  .hero .wrap,.search-sec .wrap,.story-intro,.exp-grid,.mag,.evidence,.shop-grid{grid-template-columns:1fr}
+  .hero-figure .inset{left:auto;right:16px;bottom:-40px;width:150px}
+  .doors,.steps{grid-template-columns:1fr}
+  .step + .step{border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:30px}
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .f-top{grid-template-columns:1fr 1fr}
+  body.menu-open .pillars{display:flex;position:fixed;top:76px;left:0;right:0;flex-direction:column;gap:0;background:var(--ivory);padding:10px 24px 24px;border-bottom:1px solid var(--line)}
+  body.menu-open .pillars a{padding:16px 0;border-bottom:1px solid var(--line);font-size:18px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .util nav:first-child{display:none}
+  .brand span{font-size:22px}.brand small{display:none}.shop{display:none}
+  .hero{padding-top:30px}.stamp{width:90px;height:90px;right:-6px;top:-20px}
+  .sec{padding:76px 0}
+  .sec-head{grid-template-columns:1fr;gap:10px}.sec-head .no{font-size:44px}
+  .chips{grid-template-columns:1fr}.chip:nth-child(odd){border-right:0}.chip:nth-child(even){padding-left:0}
+  .sres{grid-template-columns:1fr}.sr-group{border-right:0;border-bottom:1px solid var(--line)}
+  .sfield input,.sfield .ph{font-size:19px}
+  .legend{grid-template-columns:1fr}
+  .sched-row{grid-template-columns:90px 1fr}.sched-row img{width:90px}.sched-row .btn{grid-column:1/-1;justify-content:center}
+  .evidence .row{grid-template-columns:1fr 1fr}
+  .door ul{columns:1}
+  .alist a{grid-template-columns:90px 1fr}.alist img{width:90px}
+}
+</style>
+</head>
+<body>
+
+<div class="util"><div class="wrap">
+  <nav><span>Làng nghề Vạn Thắng · Khánh Hòa — Hà Nội</span></nav>
+  <nav><a href="#">Giới thiệu</a><a href="#">Liên hệ</a><a href="#">Chính sách</a></nav>
+</div></div>
+
+<header class="main"><div class="wrap">
+  <a href="#" class="brand"><img src="assets/img/logo-03-s.png" alt="Logo Xứ Trầm Khánh Hòa"><span>Xứ Trầm<small>Trầm hương Vạn Thắng</small></span></a>
+  <nav class="pillars">
+    <a href="#khoi-2"><i>i.</i>Hiểu trầm</a>
+    <a href="#khoi-5"><i>ii.</i>Trải nghiệm trầm</a>
+    <a href="#khoi-6"><i>iii.</i>Chọn trầm</a>
+  </nav>
+  <div class="tools">
+    <a href="#khoi-3" class="icon-btn" aria-label="Tìm kiếm"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="6.5"/><path d="m14 14 4.5 4.5"/></svg></a>
+    <a href="#khoi-6" class="btn btn-red shop">Mua sắm</a>
+    <a href="#" class="icon-btn" aria-label="Giỏ hàng"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h15l-1.5 10h-12z"/><path d="M7 6a3.5 3.5 0 0 1 7 0"/></svg><span class="count" data-cart-count>0</span></a>
+    <button class="icon-btn burger" data-menu-toggle aria-label="Menu"><svg width="22" height="22" stroke="currentColor" stroke-width="1.6"><path d="M3 7h16M3 15h16"/></svg></button>
+  </div>
+</div></header>
+
+<!-- 01 — MỞ ĐẦU -->
+<section class="hero" id="khoi-1"><div class="wrap">
+  <div>
+    <div class="hero-meta"><span class="eyebrow">Xứ Trầm · Khánh Hòa</span><span class="rule"></span><span class="num">Vạn Thắng, từ cây dó</span></div>
+    <h1 class="rv"><span>Hiểu trầm,</span><span><em>cảm trầm,</em></span><span>chọn trầm<span class="dot">.</span></span></h1>
+    <p class="lede rv">Cánh cổng tri thức và trải nghiệm giúp bạn <strong>hiểu đúng, cảm thật</strong> rồi mới chọn trầm — dựa trên giá trị của làng nghề Vạn Thắng.</p>
+    <div class="entries rv">
+      <a href="#khoi-2"><span class="num">I.</span><span><b>Khám phá tri thức</b><small>Thư viện mở về cây dó, trầm và cách tự đánh giá</small></span><span class="arrow">→</span></a>
+      <a href="#khoi-5"><span class="num">II.</span><span><b>Đăng ký trải nghiệm</b><small>Thưởng hương, phối vòng, gặp nghệ nhân — miễn phí</small></span><span class="arrow">→</span></a>
+      <a href="#khoi-6"><span class="num">III.</span><span><b>Xem sản phẩm</b><small>Giá rõ ràng, mua ngay hoặc nhờ tư vấn</small></span><span class="arrow">→</span></a>
+    </div>
+  </div>
+  <figure class="hero-figure rv">
+    <div class="stamp"><svg viewBox="0 0 118 118"><defs><path id="c" d="M59 59m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text fill="#fff" font-size="9.5" letter-spacing="3.2" font-family="Be Vietnam Pro"><textPath href="#c">LÀNG NGHỀ VẠN THẮNG · KHÁNH HÒA · </textPath></text></svg><span><strong>Thật</strong>tư liệu</span></div>
+    <div class="main-img"><img src="assets/img/hands-wood-v1.jpg" alt="Bàn tay nghệ nhân dùng dao tách dăm trên khối gỗ dó"></div>
+    <div class="inset"><img src="assets/img/do-forest.jpg" alt="Nghệ nhân bên cây dó trong vườn"></div>
+    <figcaption><span class="cap"><b>Hình 01</b>Bàn tay nghệ nhân tách dăm trầm khỏi thớ gỗ dó. Vạn Thắng, 2026.</span><span class="cap">Ảnh tư liệu Xứ Trầm</span></figcaption>
+  </figure>
+</div></section>
+
+<!-- 02 — BA CÁNH CỬA -->
+<section class="sec" id="khoi-2" style="padding-top:40px"><div class="wrap">
+  <div class="sec-head rv"><span class="no">02</span><h2>Ba lối vào, <em>chọn lối của bạn</em></h2><p>Không bắt buộc đi tuần tự. Người muốn tìm hiểu, người muốn trải nghiệm, người đã muốn mua — đều có lối riêng.</p></div>
+  <div class="doors">
+    <a href="#" class="door rv">
+      <div class="ph"><img src="assets/img/gen-resin-macro.jpg" onerror="this.src='assets/img/agar-pieces.jpg'" alt="Cận cảnh vân dầu trầm trong thớ gỗ"><span class="tag">Thư viện mở</span></div>
+      <div class="bd"><span class="num">i.</span><h3>Hiểu trầm</h3><p>Kho tri thức có hệ thống, có nguồn và ngày cập nhật — để bạn tự đánh giá thay vì chỉ tin người bán.</p>
+        <ul><li>Kiến thức nền tảng</li><li>Nhận biết &amp; đánh giá</li><li>Hiểu đúng về trầm</li><li>Trầm trong đời sống</li><li>Làng nghề &amp; nghệ nhân</li><li>Hỏi đáp</li></ul>
+        <span class="go">Vào thư viện <span class="arrow">→</span></span></div>
+    </a>
+    <a href="#" class="door rv">
+      <div class="ph"><img src="assets/img/guest-talk.jpg" alt="Khách trò chuyện cùng người làm nghề tại showroom"><span class="tag">Miễn phí</span></div>
+      <div class="bd"><span class="num">ii.</span><h3>Trải nghiệm trầm</h3><p>Hoạt động thật, con người thật, không gian thật — tại Hà Nội, Khánh Hòa và làng nghề Vạn Thắng.</p>
+        <ul><li>Thưởng hương</li><li>Chọn hạt, phối vòng</li><li>Gặp nghệ nhân</li><li>Tham quan làng nghề</li></ul>
+        <span class="go">Chọn hoạt động <span class="arrow">→</span></span></div>
+    </a>
+    <a href="#" class="door rv">
+      <div class="ph"><img src="assets/img/p-combo-xutram.jpg" alt="Bộ sản phẩm trầm hương trong bối cảnh thưởng trà"><span class="tag">Giá rõ ràng</span></div>
+      <div class="bd"><span class="num">iii.</span><h3>Chọn trầm</h3><p>Mua nhanh sản phẩm có quy cách rõ, hoặc nhờ tư vấn với sản phẩm độc bản, giá trị cao.</p>
+        <ul><li>Nhang &amp; nụ</li><li>Vòng &amp; chuỗi</li><li>Trầm cảnh</li><li>Bộ quà tặng</li><li>Dụng cụ</li><li>Tư vấn cá nhân</li></ul>
+        <span class="go">Vào cửa hàng <span class="arrow">→</span></span></div>
+    </a>
+  </div>
+</div></section>
+
+<!-- 03 — TÌM KIẾM & CÂU HỎI -->
+<section class="sec search-sec" id="khoi-3"><div class="wrap">
+  <div class="rv">
+    <span class="eyebrow">03 · Tra cứu</span>
+    <h2>Bạn muốn hiểu điều gì về <em>trầm hương?</em></h2>
+    <p style="color:var(--mute);max-width:420px">Tìm một lần, kết quả chia rõ thành kiến thức, sản phẩm và trải nghiệm. Mỗi bài viết đều ghi tác giả, nguồn và ngày cập nhật.</p>
+    <div class="trust-legend">
+      <h4>Mỗi nhận định được gắn nhãn căn cứ</h4>
+      <div class="legend">
+        <div><b><i style="background:#3f6b4f"></i>Khoa học</b>Có nghiên cứu, tài liệu dẫn nguồn</div>
+        <div><b><i style="background:var(--wood)"></i>Kinh nghiệm</b>Đúc kết của nghệ nhân, người làm nghề</div>
+        <div><b><i style="background:#c9b9a6"></i>Chưa đủ căn cứ</b>Truyền miệng, cần kiểm chứng thêm</div>
+      </div>
+    </div>
+  </div>
+  <form class="sbox rv" data-search>
+    <div class="sfield"><input type="search" aria-label="Tìm kiến thức và sản phẩm"><span class="ph" data-rotate></span><button>Tìm kiếm</button></div>
+    <div class="scope"><span>Kiến thức</span><span>Sản phẩm</span><span>Trải nghiệm</span></div>
+    <div class="sres" data-search-results hidden></div>
+    <div class="chips" data-chips></div>
+  </form>
+</div></section>
+
+<!-- 04 — TỪ LÀNG NGHỀ ĐẾN ĐỜI SỐNG -->
+<section class="sec" id="khoi-4"><div class="wrap">
+  <div class="sec-head rv"><span class="no">04</span><h2>Từ làng nghề <em>đến đời sống</em></h2><p>Không phải câu chuyện quảng cáo — mà là con đường từ băn khoăn của bạn đến chính nơi trầm được làm ra.</p></div>
+  <div class="story-intro rv">
+    <blockquote>“Mua trầm, nhiều người chỉ có <em>lời của người bán</em>. Chúng tôi muốn bạn có thêm <em>đôi mắt của chính mình</em>.”</blockquote>
+    <p>Xứ Trầm kết nối với Hợp tác xã Trầm hương Vạn Thắng — nơi nhiều thế hệ gắn bó với cây dó. Mỗi hình ảnh trên trang này là tư liệu thật từ làng nghề, cửa hàng và người trải nghiệm.</p>
+  </div>
+  <div class="steps">
+    <article class="step rv"><span class="num">Bước một</span><p class="q">“Trầm thật trông như thế nào?”</p><h3>Băn khoăn</h3><p>Giá chênh lệch, lời quảng cáo khác nhau, khó biết tin ai. Bắt đầu từ chính câu hỏi của bạn.</p><div class="ph"><img src="assets/img/hands-chips.jpg" alt="Dăm trầm trên tay"></div><p class="cap"><b>Hình 02</b>Dăm trầm sau khi tách khỏi gỗ.</p></article>
+    <article class="step rv"><span class="num">Bước hai</span><p class="q">“Nhìn vân, ngửi mùi, đốt thử…”</p><h3>Tự quan sát</h3><p>Học cách nhìn vân dầu, cảm mùi khi chưa đốt và khi đốt — cùng giới hạn của từng cách thử.</p><div class="ph"><img src="assets/img/hands-carve-1.jpg" alt="Tay nghệ nhân đục khối gỗ dó"></div><p class="cap"><b>Hình 03</b>Đục tách phần gỗ không có dầu.</p></article>
+    <article class="step rv"><span class="num">Bước ba</span><p class="q">“Ai làm ra nó, và làm thế nào?”</p><h3>Gặp người làm nghề</h3><p>Đến xưởng, trò chuyện với nghệ nhân, nhìn tận mắt quá trình chế tác thủ công.</p><div class="ph"><img src="assets/img/artisan-beads.jpg" alt="Nghệ nhân tiện hạt vòng trầm"></div><p class="cap"><b>Hình 04</b>Tiện hạt vòng tại xưởng Khánh Hòa.</p></article>
+  </div>
+  <div class="evidence rv">
+    <div><span class="eyebrow">Minh bạch</span><h4>Tư liệu, chứng nhận và nơi chốn có thật</h4><p>Hồ sơ của HTX Trầm hương Vạn Thắng được công khai để bạn tự đối chiếu.</p></div>
+    <div class="row">
+      <figure><img src="assets/img/award-1.jpg" alt="Chứng nhận của Bộ Văn hóa, Thể thao và Du lịch"><figcaption>Chứng nhận tri thức dân gian</figcaption></figure>
+      <figure><img src="assets/img/award-2.jpg" alt="Bằng khen UBND tỉnh Khánh Hòa"><figcaption>Bằng khen UBND tỉnh Khánh Hòa</figcaption></figure>
+      <figure><img src="assets/img/village-house.jpg" alt="Nhà trưng bày sản phẩm trầm hương Vạn Thắng"><figcaption>Nhà trưng bày Vạn Thắng</figcaption></figure>
+      <figure><img src="assets/img/showroom-front.jpg" alt="Mặt tiền cửa hàng Xứ Trầm Khánh Hòa"><figcaption>Xứ Trầm Khánh Hòa</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<!-- 05 — TRẢI NGHIỆM XỨ TRẦM -->
+<section class="sec exp" id="khoi-5"><div class="wrap">
+  <div class="sec-head rv"><span class="no">05</span><h2>Trải nghiệm <em>Xứ Trầm</em></h2><p>Đến tận nơi để cảm bằng mũi, bằng tay. Hoạt động miễn phí — chỉ hiển thị lịch đã xác nhận.</p></div>
+  <div class="exp-grid">
+    <div class="sched rv" id="act-list"></div>
+    <aside class="places rv">
+      <span class="eyebrow" style="color:#d2b394">Địa điểm</span>
+      <ul class="route">
+        <li><b>Xứ Trầm Hà Nội</b><span>Không gian thưởng hương &amp; tư vấn</span><small>Địa chỉ đang cập nhật</small></li>
+        <li class="home"><b>Xứ Trầm Khánh Hòa</b><span>Showroom · trải nghiệm · mua sắm</span><small>Địa chỉ đang cập nhật</small></li>
+        <li><b>Làng nghề Vạn Thắng</b><span>Nhà trưng bày &amp; xưởng chế tác của HTX</span><small>Vạn Thắng, Vạn Ninh, Khánh Hòa</small></li>
+      </ul>
+      <form data-register>
+        <h4>Đăng ký nhanh</h4>
+        <input required placeholder="Họ và tên">
+        <input required placeholder="Số điện thoại hoặc email">
+        <select><option>Thưởng hương</option><option>Chọn hạt, phối vòng</option><option>Gặp nghệ nhân</option><option>Tham quan làng nghề</option></select>
+        <select><option>Xứ Trầm Khánh Hòa</option><option>Xứ Trầm Hà Nội</option><option>Làng nghề Vạn Thắng</option></select>
+        <button class="btn btn-red">Gửi đăng ký <span class="arrow">→</span></button>
+        <p class="note">Miễn phí. Xứ Trầm liên hệ xác nhận lịch trong 24 giờ.</p>
+      </form>
+    </aside>
+  </div>
+</div></section>
+
+<!-- 06 — TÌM TRẦM PHÙ HỢP -->
+<section class="sec" id="khoi-6" data-needs><div class="wrap">
+  <div class="sec-head rv"><span class="no">06</span><h2>Tìm trầm <em>phù hợp với bạn</em></h2><p>Chọn theo nhu cầu, xem giá ngay. Sản phẩm phổ thông mua trực tuyến; sản phẩm độc bản ưu tiên tư vấn.</p></div>
+  <div class="need-bar rv"><span>Bạn cần trầm để…</span><div data-need-tabs style="display:contents"></div></div>
+  <div class="shop-grid">
+    <div class="pgrid" data-product-grid></div>
+    <aside class="advice rv">
+      <span class="eyebrow" style="color:#f1d6b8">Tư vấn chuyên sâu</span>
+      <h3>Chưa rõ nên chọn gì?</h3>
+      <p>Với trầm cảnh, vòng độc bản hay quà tặng đặc biệt — trò chuyện với người hiểu nghề trước khi quyết định.</p>
+      <img src="assets/img/p-tramcanh-2.jpg" alt="Trầm cảnh độc bản đặt trên đế gỗ">
+      <a href="#" class="btn btn-line">Đặt lịch tư vấn <span class="arrow">→</span></a>
+    </aside>
+  </div>
+  <div class="price-note"><span>* Giá hiển thị là giá minh họa cho bản thiết kế.</span><a href="#" style="color:var(--red);font-weight:500">Xem toàn bộ cửa hàng →</a></div>
+</div></section>
+
+<!-- 07 — KHÁM PHÁ THÊM -->
+<section class="sec" id="khoi-7" style="padding-top:20px"><div class="wrap">
+  <div class="sec-head rv"><span class="no">07</span><h2>Khám phá <em>thêm</em></h2><p>Bài viết, video và câu chuyện mới từ thư viện Xứ Trầm.</p></div>
+  <div class="mag">
+    <article class="feature rv">
+      <div class="ph"><video src="assets/video/sorting-chips.mp4" poster="assets/img/artisan-chips.jpg" autoplay muted loop playsinline></video><span class="play">▶ Video · 4 phút</span></div>
+      <span class="eyebrow" style="display:block;margin-top:20px">Làng nghề &amp; nghệ nhân</span>
+      <h3>Một ngày tách dăm cùng nghệ nhân Vạn Thắng</h3>
+      <p>Từ khúc gỗ dó đến từng mảnh trầm: công việc tỉ mỉ ít ai được thấy tận mắt.</p>
+    </article>
+    <div class="alist rv" id="art-list"></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="f-top">
+    <div><img src="assets/img/logo-01-s.png" alt="Logo Xứ Trầm" style="filter:invert(1) sepia(.2)"><p>Hiểu trầm — Cảm trầm — Chọn trầm.</p></div>
+    <div><h5>Hiểu trầm</h5><a href="#">Kiến thức nền tảng</a><a href="#">Nhận biết &amp; đánh giá</a><a href="#">Hiểu đúng về trầm</a><a href="#">Hỏi đáp</a></div>
+    <div><h5>Trải nghiệm</h5><a href="#">Thưởng hương</a><a href="#">Phối vòng</a><a href="#">Gặp nghệ nhân</a><a href="#">Địa điểm</a></div>
+    <div><h5>Mua sắm</h5><a href="#">Nhang &amp; nụ</a><a href="#">Vòng &amp; chuỗi</a><a href="#">Trầm cảnh</a><a href="#">Bộ quà tặng</a></div>
+    <div><h5>Xứ Trầm</h5><a href="#">Giới thiệu</a><a href="#">Liên hệ</a><a href="#">Chính sách</a><a href="#">Giỏ hàng</a></div>
+  </div>
+  <div class="f-bot"><span>© 2026 Xứ Trầm · xutram.vn</span><span>Làng nghề Vạn Thắng · Khánh Hòa · Hà Nội</span></div>
+</div></footer>
+
+<script src="assets/js/common.js"></script>
+<script>
+  const I = XT.IMG;
+  document.getElementById('act-list').innerHTML = XT.activities.map(a => `
+    <div class="sched-row"><img src="${I + a.img}" alt="${a.t}"><div><span class="free">Miễn phí</span><h3>${a.t}</h3><p>${a.d}</p><div class="where">◦ ${a.where}</div></div><a href="#" class="btn">Đăng ký <span class="arrow">→</span></a></div>`).join('');
+  document.getElementById('art-list').innerHTML = XT.articles.filter(a => !a.video).map((a, i) => `
+    <a href="#"><img src="${I + a.img}" alt=""><div><span class="c">${a.cat}</span><h4>${a.t}</h4><span class="meta">${a.meta} · Cập nhật ${12 + i}/12/2026</span></div></a>`).join('');
+  XT.init({ limit: 6, card: p => `
+    <article class="pcard"><a href="#" class="ph"><img src="${I + p.img}" alt="${p.name}" loading="lazy"></a>
+      <div class="line">${p.line}</div><h3>${p.name}</h3><div class="spec">${p.spec}</div>
+      <div class="pr">${p.price ? `<span class="price">${p.from ? '<small>từ </small>' : ''}${XT.fmt(p.price)}</span><button class="add" data-add="${p.name}" aria-label="Thêm vào giỏ">+</button>` : `<a href="#" class="consult">Liên hệ tư vấn →</a>`}</div>
+    </article>` });
+  // grid 3 cột khi có cột tư vấn
+  document.querySelector('.pgrid').style.gridTemplateColumns = innerWidth > 1080 ? 'repeat(3,1fr)' : '';
+</script>
+<script src="assets/js/switcher.js"></script>
+</body>
+</html>

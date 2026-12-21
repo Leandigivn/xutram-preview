@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="vi" data-direction="b2" data-series="v2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xứ Trầm — Hương Khói (Vân Trầm · B2)</title>
+<link rel="icon" href="assets/img/logo-02-s.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/van-tram.css">
+<style>
+/* 01 HERO — ảnh nghệ thuật + khói sống */
+.hero{position:relative;height:100svh;min-height:700px;background:#120f0d;color:var(--ivory);overflow:hidden;isolation:isolate}
+.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;animation:kb 22s ease-out forwards;transform-origin:70% 70%}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(18,15,13,.82) 0%,rgba(18,15,13,.35) 40%,transparent 62%),linear-gradient(0deg,rgba(18,15,13,.7),transparent 30%)}
+.plume{position:absolute;z-index:1;width:var(--w,22vw);mix-blend-mode:screen;pointer-events:none;opacity:0;transform-origin:50% 100%}
+.plume img{width:100%;display:block}
+.plume.p1{animation:sway1 11s ease-in-out infinite,fadeP 11s ease-in-out infinite}
+.plume.p2{animation:sway2 13s ease-in-out infinite 3s,fadeP 13s ease-in-out infinite 3s}
+.plume.p3{animation:sway1 15s ease-in-out infinite 7s reverse,fadeP 15s ease-in-out infinite 7s}
+@keyframes sway1{0%{transform:translate(-50%,0) scale(.9,.85) skewX(0)}50%{transform:translate(-46%,-6%) scale(1,1.05) skewX(4deg)}100%{transform:translate(-50%,-12%) scale(1.05,1.15) skewX(-2deg)}}
+@keyframes sway2{0%{transform:translate(-50%,0) scale(-.85,.8) skewX(0)}50%{transform:translate(-54%,-5%) scale(-1,1) skewX(-5deg)}100%{transform:translate(-50%,-10%) scale(-1.05,1.12) skewX(2deg)}}
+@keyframes fadeP{0%,100%{opacity:0}30%,60%{opacity:.42}}
+#smoke{position:absolute;inset:0;z-index:3;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none}
+.hero .in{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:center;padding-top:40px}
+.hero .in > .wrap{width:100%}
+.hero h1{font:300 clamp(64px,8.6vw,144px)/.9 var(--serif);letter-spacing:-.02em}
+.hero h1 .w{display:block}
+.hero h1 .ch{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(.35em) scale(1.08);animation:smokein 1.6s var(--ease) forwards}
+.hero h1 .w:nth-child(2){font-style:italic;color:var(--gold-2)}
+@keyframes smokein{to{opacity:1;filter:blur(0);transform:none}}
+.hero .lede{max-width:460px;font-size:17px;color:#e3d9cc;margin:34px 0 36px;opacity:0;animation:fadeup 1.4s 1.6s forwards}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;opacity:0;animation:fadeup 1.4s 1.9s forwards}
+.hero .ctas .pill{border-color:rgba(247,243,236,.4)}
+.hero .ctas .pill:hover{background:var(--ivory);color:var(--char);border-color:var(--ivory)}
+
+/* 02 DOORS — ba nén hương */
+.doors-sec{background:#120f0d;color:var(--ivory);padding:120px 0 130px}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.door{position:relative;border-radius:200px 200px 8px 8px;overflow:hidden;min-height:620px;display:flex;flex-direction:column;justify-content:flex-end;padding:36px 32px;isolation:isolate;border:1px solid rgba(247,243,236,.08)}
+.door > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:brightness(.62) saturate(.85);transition:filter 1s,transform 1.6s var(--ease)}
+.door::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 30%,rgba(18,15,13,.95))}
+.door:hover > img{filter:brightness(.85) saturate(1);transform:scale(1.05)}
+.door .plm{position:absolute;left:50%;bottom:40%;width:70%;transform:translateX(-50%) translateY(30%);mix-blend-mode:screen;opacity:0;transition:opacity 1.2s,transform 2.4s var(--ease);z-index:0;pointer-events:none}
+.door:hover .plm{opacity:.55;transform:translateX(-50%) translateY(0)}
+.door .n{font:italic 400 18px var(--serif);color:var(--gold);position:relative}
+.door h3{font:300 54px/1 var(--serif);margin:6px 0 12px;position:relative}
+.door p{color:#d9cfc2;font-size:14.5px;position:relative;max-width:320px}
+.door ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 22px;position:relative}
+.door li{font-size:11.5px;padding:5px 11px;border:1px solid rgba(247,243,236,.25);border-radius:20px}
+.door .link{position:relative}
+
+/* 03 SEARCH — nền tối và ảnh nén trầm theo B1 */
+.ask{background:var(--ink);color:var(--ivory);padding:88px 0 100px;scroll-margin-top:56px}
+.ask .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start;gap:40px}
+.ask-art{margin:0 auto;width:min(100%,500px)}
+.ask-art img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
+.ask .kicker{color:var(--gold)}
+.ask h2{font:300 clamp(40px,4.6vw,72px)/1 var(--serif);margin:22px 0 40px}
+.ask h2 em{color:var(--gold-2)}
+.ask .chips{flex-direction:column;align-items:flex-start}
+.ask .chip{max-width:100%}
+.ask .sres{position:relative;top:auto;margin-top:12px}
+
+@media (max-width:900px){
+  .ask{padding:54px 0 72px}
+  .ask .wrap{grid-template-columns:minmax(0,1fr);gap:26px}
+  .ask-art{width:min(76%,280px)}
+  .ask h2{margin-bottom:28px}
+}
+
+/* 04 STORY — sticky */
+.story{padding:140px 0;background:var(--ivory)}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:start}
+.stick{position:sticky;top:100px;height:calc(100vh - 140px);max-height:760px;border-radius:200px 200px 8px 8px;overflow:hidden}
+.stick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.1s ease,transform 2s ease}
+.stick img.on{opacity:1;transform:scale(1)}
+.stick .lbl{position:absolute;left:0;right:0;bottom:22px;text-align:center;z-index:2;color:var(--ivory);font:italic 400 15px var(--serif);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.chapters .intro{min-height:46vh;display:flex;flex-direction:column;justify-content:center}
+.chapters .intro h2{font:300 clamp(44px,5vw,80px)/.98 var(--serif);margin:22px 0}
+.chapters .intro h2 em{color:var(--wood)}
+.chapters .intro p{color:var(--mute);max-width:460px}
+.chap{min-height:66vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid #dfd5c6;padding:40px 0}
+.chap .n{font:300 110px/0.8 var(--serif);color:#e3d6c4}
+.chap q{display:block;font:italic 400 22px var(--serif);color:var(--red);margin:20px 0 6px;quotes:none}
+.chap h3{font:400 44px/1.05 var(--serif);margin-bottom:16px}
+.chap p{color:var(--mute);max-width:470px}
+.proof{display:flex;gap:14px;margin-top:28px}
+.proof img{width:120px;height:90px;object-fit:cover;border-radius:4px}
+
+/* 05 EXPERIENCE */
+.exp{background:var(--sand);padding:130px 0 120px;overflow:hidden}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 48px 30px max(48px,calc((100vw - 1380px)/2 + 48px));scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.act{flex:0 0 400px;scroll-snap-align:start;background:var(--ivory);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s}
+.act:hover{transform:translateY(-8px)}
+.act .ph{height:280px;position:relative;overflow:hidden}
+.act .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s}
+.act:hover .ph img{transform:scale(1.06)}
+.act .free{position:absolute;left:18px;top:18px;background:var(--ivory);color:var(--red);font:600 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:7px 12px;border-radius:20px}
+.act .bd{padding:26px;display:flex;flex-direction:column;flex:1}
+.act h3{font:400 34px/1 var(--serif)}
+.act p{color:var(--mute);font-size:14.5px;margin:10px 0 20px}
+.act .f{margin-top:auto;display:flex;justify-content:space-between;font-size:13px;padding-top:16px;border-top:1px solid var(--sand)}
+.act .f a{color:var(--red);font-weight:500}
+.rail-nav{display:flex;gap:10px}
+.rail-nav button{width:52px;height:52px;border-radius:50%;border:1px solid var(--char);background:none;cursor:pointer;font-size:18px;transition:.3s}
+.rail-nav button:hover{background:var(--char);color:var(--ivory)}
+.places{display:grid;grid-template-columns:repeat(3,1fr) 1.15fr;gap:22px;margin-top:60px}
+.place{position:relative;border-radius:8px;overflow:hidden;min-height:330px;color:var(--ivory);display:flex;align-items:flex-end;padding:26px}
+.place img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s}
+.place:hover img{transform:scale(1.06)}
+.place::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(18,15,13,.85))}
+.place div{position:relative;z-index:2}
+.place small{font:500 10px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.place h4{font:400 28px/1.05 var(--serif);margin:6px 0}
+.place p{font-size:13px;color:#e3d9cc}
+
+/* 06 SHOP — phòng trưng bày tối */
+.shop{background:#120f0d;color:var(--ivory);padding:140px 0 120px;position:relative;overflow:hidden}
+.shop::before{content:"";position:absolute;left:50%;top:-200px;width:1100px;height:700px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(201,162,122,.16),transparent 65%);pointer-events:none}
+.shop .sh h2 em{color:var(--gold-2)}.shop .sh p{color:#a99d90}
+.needs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px;align-items:center}
+.needs > span{font:italic 400 20px var(--serif);color:#a99d90;margin-right:8px}
+.shop .need{background:transparent;color:#e3d9cc;border-color:rgba(247,243,236,.2)}
+.shop .need:hover{border-color:var(--gold)}.shop .need.on{background:var(--ivory);color:var(--char);border-color:var(--ivory)}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+.shop .pcard{background:#1d1916;color:var(--ivory);border:1px solid rgba(247,243,236,.06)}
+.shop .pcard .ln{color:var(--gold)}.shop .pcard .spec{color:#a99d90}
+.shop .pcard .add{background:var(--ivory);color:var(--char)}.shop .pcard .add:hover{background:var(--gold)}
+.shop .pcard .consult{color:var(--gold)}
+.shop .pcard:hover{box-shadow:0 30px 70px -30px rgba(201,162,122,.35)}
+.shop .foot{display:flex;justify-content:space-between;margin-top:34px;font-size:12.5px;color:#8f8275}
+.advice{margin-top:22px;display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;padding:28px 32px;border:1px solid rgba(201,162,122,.3);border-radius:8px}
+.advice img{width:110px;height:110px;object-fit:cover;border-radius:50%}
+.advice h4{font:300 32px/1.1 var(--serif)}.advice p{color:#a99d90;font-size:14px}
+
+/* 07 MORE — ba thẻ ảnh trên nền tối theo B1 */
+.more-sec{position:relative;isolation:isolate;padding:160px 0 120px;background:var(--ink);color:var(--ivory);scroll-margin-top:56px}
+.more-sec::before{content:"";position:absolute;top:24px;right:8%;width:min(24%,280px);height:300px;background:url(assets/img/art-smoke-plume.jpg) center top/contain no-repeat;mix-blend-mode:screen;opacity:.18;pointer-events:none}
+.films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.film{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:360px;padding:24px;border:1px solid rgba(247,243,236,.12);border-radius:10px}
+.film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transition:transform 1.4s,opacity .6s}
+.film:hover img,.film:hover video{transform:scale(1.05);opacity:1}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(20,17,15,.92));pointer-events:none}
+.film .cap{position:relative;z-index:1}
+.film small{font:500 10px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.film h3{font:400 26px/1.12 var(--serif);margin:8px 0 6px}
+.film .meta{font-size:12.5px;color:#c5b8a9}
+
+@media (max-width:1100px){
+  .hero::before{background:linear-gradient(0deg,rgba(18,15,13,.92) 0%,rgba(18,15,13,.5) 50%,transparent 80%)}
+  .hero .in{justify-content:flex-end;padding-bottom:110px}
+  .doors{grid-template-columns:1fr}.door{min-height:440px}
+  .story-grid{grid-template-columns:1fr}.stick{position:relative;top:0;height:460px}.chap{min-height:auto}
+  .places{grid-template-columns:1fr 1fr}
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .films{grid-template-columns:minmax(0,1fr)}
+  .advice{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .hero h1{font-size:60px}
+  .more-sec{padding:80px 0}
+  .act{flex-basis:84vw}.rail{padding-left:20px}
+  .places{grid-template-columns:1fr}
+  .pgrid{gap:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr"><div class="wrap">
+  <a href="#" class="brand"><img src="assets/img/logo-02-s.png" alt="Logo Xứ Trầm"><span>Xứ Trầm</span></a>
+  <nav class="pl"><a href="#khoi-2">Hiểu trầm</a><a href="#khoi-5">Trải nghiệm trầm</a><a href="#khoi-6">Chọn trầm</a></nav>
+  <div class="tools">
+    <a href="#khoi-6" class="shopbtn">Mua sắm</a>
+    <a href="#khoi-3" class="ib" aria-label="Tìm kiếm"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="9" r="6.5"/><path d="m14 14 4.5 4.5"/></svg></a>
+    <a href="#" class="ib" aria-label="Giỏ hàng"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h15l-1.5 10h-12z"/><path d="M7 6a3.5 3.5 0 0 1 7 0"/></svg><span class="count" data-cart-count>0</span></a>
+    <button class="ib burger" data-menu-toggle aria-label="Menu"><svg width="22" height="22" stroke="currentColor" stroke-width="1.5"><path d="M3 8h16M3 14h16"/></svg></button>
+  </div>
+</div></header>
+
+<!-- 01 — MỞ ĐẦU -->
+<section class="hero" id="khoi-1">
+  <picture>
+    <source media="(max-width:760px)" srcset="assets/img/art-hero-smoke-portrait.jpg">
+    <img id="heroImg" src="assets/img/art-hero-smoke.jpg" alt="Khối trầm hương điêu khắc tự nhiên bên đĩa gốm, làn khói trầm bay lên">
+  </picture>
+  <div class="plume p1" id="pl1"><img src="assets/img/art-smoke-plume.jpg" alt=""></div>
+  <div class="plume p2" id="pl2"><img src="assets/img/art-smoke-plume.jpg" alt=""></div>
+  <div class="plume p3" id="pl3"><img src="assets/img/art-smoke-plume.jpg" alt=""></div>
+  <canvas id="smoke"></canvas>
+  <div class="in"><div class="wrap">
+    <h1 id="h1"><span class="w">Hiểu trầm.</span><span class="w">Cảm trầm.</span><span class="w">Chọn trầm.</span></h1>
+    <p class="lede">Cánh cổng tri thức và trải nghiệm giúp bạn hiểu đúng, cảm thật rồi mới chọn trầm — dựa trên giá trị làng nghề Vạn Thắng.</p>
+    <div class="ctas">
+      <a href="#khoi-2" class="pill">Khám phá tri thức</a>
+      <a href="#khoi-5" class="pill">Trải nghiệm miễn phí</a>
+      <a href="#khoi-6" class="pill solid">Xem sản phẩm →</a>
+    </div>
+  </div></div>
+</section>
+
+<!-- 02 — BA CÁNH CỬA -->
+<section class="doors-sec on-dark" id="khoi-2"><div class="wrap">
+  <div class="sh rv"><div><span class="kicker">Ba cánh cửa</span><h2>Ba nén hương,<br><em>ba lối vào</em></h2></div></div>
+  <div class="doors">
+    <a href="#" class="door rv"><img src="assets/img/gen-resin-macro.jpg" alt="Cận cảnh vân dầu trầm"><img class="plm" src="assets/img/art-smoke-plume.jpg" alt=""><span class="n">i — Thư viện mở</span><h3>Hiểu trầm</h3><p>Kiến thức có hệ thống, có nguồn — từ cây dó bầu đến cách tự đánh giá.</p><ul><li>Nền tảng</li><li>Nhận biết</li><li>Hiểu đúng</li><li>Đời sống</li><li>Làng nghề</li><li>Hỏi đáp</li></ul><span class="link">Vào thư viện <i></i></span></a>
+    <a href="#" class="door rv d1"><img src="assets/img/guest-group.jpg" alt="Khách thưởng hương cùng nhau"><img class="plm" src="assets/img/art-smoke-plume.jpg" alt=""><span class="n">ii — Con người &amp; nơi chốn</span><h3>Trải nghiệm</h3><p>Thưởng hương, phối vòng, gặp nghệ nhân. Miễn phí, đăng ký đơn giản.</p><ul><li>Thưởng hương</li><li>Phối vòng</li><li>Gặp nghệ nhân</li><li>Tham quan</li></ul><span class="link">Chọn hoạt động <i></i></span></a>
+    <a href="#" class="door rv d2"><img src="assets/img/p-combo-xutram.jpg" alt="Bộ sản phẩm Xứ Trầm"><img class="plm" src="assets/img/art-smoke-plume.jpg" alt=""><span class="n">iii — Trong đời sống</span><h3>Chọn trầm</h3><p>Giá rõ, mua ngay. Sản phẩm độc bản có người hiểu nghề tư vấn.</p><ul><li>Nhang &amp; nụ</li><li>Vòng</li><li>Trầm cảnh</li><li>Quà tặng</li></ul><span class="link">Vào cửa hàng <i></i></span></a>
+  </div>
+</div></section>
+
+<!-- 03 — TÌM KIẾM -->
+<section class="ask" id="khoi-3" aria-labelledby="ask-title"><div class="wrap">
+  <figure class="ask-art">
+    <img src="assets/img/art-b1.jpg" alt="Minh họa nén trầm đang cháy bên chuỗi vòng trầm" loading="lazy">
+  </figure>
+  <div class="inner">
+    <span class="kicker rv">Hỏi điều bạn băn khoăn</span>
+    <h2 class="rv d1" id="ask-title">Bạn muốn hiểu điều gì<br>về <em>trầm hương?</em></h2>
+    <form class="sbox rv d2" data-search>
+      <div class="sfield"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:.6;flex:none"><circle cx="10" cy="10" r="7"/><path d="m15 15 5 5"/></svg><input type="search" aria-label="Tìm kiến thức và sản phẩm"><span class="ph" data-rotate></span><button>Tìm kiếm</button></div>
+      <div class="sres" data-search-results hidden></div>
+      <div class="chips" data-chips></div>
+    </form>
+  </div>
+</div></section>
+
+<!-- 04 — TỪ LÀNG NGHỀ ĐẾN ĐỜI SỐNG -->
+<section class="story" id="khoi-4"><div class="wrap story-grid">
+  <div class="stick" id="stick">
+    <img src="assets/img/hands-wood-v2.jpg" class="on" data-i="0" alt="Bàn tay cầm khối gỗ dó có vân trầm">
+    <img src="assets/img/hands-carve-2.jpg" data-i="1" alt="Tay nghệ nhân đục tách phần gỗ trắng">
+    <img src="assets/img/workshop.jpg" data-i="2" alt="Nghệ nhân chế tác trầm tại xưởng Vạn Thắng">
+    <img src="assets/img/journey-life.jpg" onerror="this.src='assets/img/guest-foreign.jpg'" data-i="3" alt="Nén trầm trong không gian sống">
+    <span class="lbl" id="stick-lbl">Ảnh tư liệu · Vạn Thắng</span>
+  </div>
+  <div class="chapters">
+    <div class="intro rv"><span class="kicker" style="color:var(--red)">Từ làng nghề đến đời sống</span><h2>Làn khói bắt đầu<br><em>từ một bàn tay</em></h2><p>Đi từ băn khoăn của chính bạn, đến tự quan sát, rồi gặp người làm nghề.</p></div>
+    <div class="chap" data-step="0"><span class="n">01</span><q>“Trầm thật trông như thế nào?”</q><h3>Băn khoăn</h3><p>Giá chênh lệch hàng chục lần, lời quảng cáo khác nhau. Nhiều người mua trầm chỉ dựa vào lời người bán.</p></div>
+    <div class="chap" data-step="1"><span class="n">02</span><q>“Nhìn vân, cảm mùi, đốt thử…”</q><h3>Tự quan sát</h3><p>Học cách nhìn vân dầu, cảm mùi khi chưa đốt và khi đốt — và hiểu giới hạn của từng cách thử.</p></div>
+    <div class="chap" data-step="2"><span class="n">03</span><q>“Ai làm ra nó?”</q><h3>Gặp người làm nghề</h3><p>Ở Vạn Thắng, nhiều thế hệ gắn bó với cây dó. Bàn tay tách từng mảnh dăm là bằng chứng rõ nhất.</p>
+      <div class="proof"><img src="assets/img/award-1.jpg" alt="Chứng nhận tri thức dân gian"><img src="assets/img/award-2.jpg" alt="Bằng khen UBND tỉnh"><img src="assets/img/village-house.jpg" alt="Nhà trưng bày Vạn Thắng"></div></div>
+    <div class="chap" data-step="3"><span class="n">04</span><q>“Mang trầm về đời mình.”</q><h3>Vào đời sống</h3><p>Một nén nhang buổi sáng, một chuỗi vòng trên tay — khi đã hiểu, việc chọn trở nên nhẹ nhàng.</p></div>
+  </div>
+</div></section>
+
+<!-- 05 — TRẢI NGHIỆM -->
+<section class="exp" id="khoi-5">
+  <div class="wrap"><div class="sh rv"><div><span class="kicker">Trải nghiệm Xứ Trầm · Miễn phí</span><h2>Đến để <em>cảm</em>,<br>không phải để mua</h2></div><div class="rail-nav"><button onclick="rail.scrollBy({left:-420,behavior:'smooth'})" aria-label="Trước">←</button><button onclick="rail.scrollBy({left:420,behavior:'smooth'})" aria-label="Sau">→</button></div></div></div>
+  <div class="rail rv" id="rail"></div>
+  <div class="wrap"><div class="places">
+    <a href="#" class="place rv"><img src="assets/img/gen-smoke.jpg" alt=""><div><small>Hà Nội</small><h4>Xứ Trầm Hà Nội</h4><p>Ảnh &amp; địa chỉ đang cập nhật</p></div></a>
+    <a href="#" class="place rv d1"><img src="assets/img/showroom-front.jpg" alt="Mặt tiền Xứ Trầm Khánh Hòa"><div><small>Khánh Hòa</small><h4>Xứ Trầm Khánh Hòa</h4><p>Showroom · trải nghiệm · mua sắm</p></div></a>
+    <a href="#" class="place rv d2"><img src="assets/img/village-house.jpg" alt="Nhà trưng bày Vạn Thắng"><div><small>Vạn Ninh</small><h4>Làng nghề Vạn Thắng</h4><p>Nhà trưng bày &amp; xưởng chế tác</p></div></a>
+    <form class="reg rv d3" data-register>
+      <h4>Đăng ký <em>trải nghiệm</em></h4><p>Miễn phí · xác nhận lịch trong 24 giờ</p>
+      <input required placeholder="Họ và tên"><input required placeholder="Điện thoại / email">
+      <select><option>Thưởng hương</option><option>Chọn hạt, phối vòng</option><option>Gặp nghệ nhân</option><option>Tham quan làng nghề</option></select>
+      <select><option>Xứ Trầm Khánh Hòa</option><option>Xứ Trầm Hà Nội</option><option>Làng nghề Vạn Thắng</option></select>
+      <button class="pill solid">Gửi đăng ký →</button>
+    </form>
+  </div></div>
+</section>
+
+<!-- 06 — TÌM TRẦM PHÙ HỢP -->
+<section class="shop on-dark" id="khoi-6" data-needs><div class="wrap">
+  <div class="sh rv"><div><span class="kicker">Chọn trầm</span><h2>Tìm trầm <em>phù hợp</em></h2></div></div>
+  <div class="needs rv"><span>Bạn cần trầm để…</span><div data-need-tabs style="display:contents"></div></div>
+  <div class="pgrid" data-product-grid></div>
+  <div class="advice rv"><img src="assets/img/p-tramcanh-2.jpg" alt="Trầm cảnh độc bản"><div><h4>Trầm cảnh, vòng độc bản?</h4><p>Sản phẩm giá trị cao ưu tiên tư vấn trực tiếp với người hiểu nghề trước khi chọn.</p></div><a href="#" class="pill solid">Đặt lịch tư vấn →</a></div>
+  <div class="foot"><span>* Giá minh họa cho bản thiết kế.</span><a href="#" class="link">Toàn bộ cửa hàng <i></i></a></div>
+</div></section>
+
+<!-- 07 — KHÁM PHÁ THÊM -->
+<section class="more-sec on-dark" id="khoi-7"><div class="wrap">
+  <div class="sh rv"><div><span class="kicker">Khám phá thêm</span><h2>Bài viết &amp; <em>thước phim</em> mới</h2></div><p>Từ thư viện Xứ Trầm — cập nhật thường xuyên.</p></div>
+  <div class="films" id="films"></div>
+</div></section>
+
+<footer class="ft"><div class="wrap">
+  <div class="f-big">Hiểu · <em>Cảm</em> · Chọn</div>
+  <div class="f-cols">
+    <div><h5>Hiểu trầm</h5><a href="#">Kiến thức nền tảng</a><a href="#">Nhận biết &amp; đánh giá</a><a href="#">Hỏi đáp</a></div>
+    <div><h5>Trải nghiệm</h5><a href="#">Hoạt động</a><a href="#">Địa điểm</a><a href="#">Đăng ký</a></div>
+    <div><h5>Mua sắm</h5><a href="#">Cửa hàng</a><a href="#">Tư vấn</a><a href="#">Giỏ hàng</a></div>
+    <div><h5>Xứ Trầm</h5><a href="#">Giới thiệu</a><a href="#">Liên hệ</a><a href="#">Chính sách</a></div>
+  </div>
+</div></footer>
+
+<script src="assets/js/common.js"></script>
+<script>
+  const I = XT.IMG;
+  // Chữ hero hiện ra như khói tụ lại
+  document.querySelectorAll('#h1 .w').forEach((w, li) => {
+    w.innerHTML = [...w.textContent].map((c, i) => c === ' ' ? ' ' : `<span class="ch" style="animation-delay:${.25 + li * .35 + i * .045}s">${c}</span>`).join('');
+  });
+  const hdr = document.getElementById('hdr');
+  const onS = () => hdr.classList.toggle('solid', scrollY > innerHeight * .8); onS(); addEventListener('scroll', onS, { passive: true });
+  const rail = document.getElementById('rail');
+  rail.innerHTML = XT.activities.map((a, i) => `<article class="act"><div class="ph"><img src="${I + a.img}" alt="${a.t}"><span class="free">Miễn phí</span></div><div class="bd"><span class="kicker" style="color:var(--wood);font-size:10px">0${i + 1} / 04</span><h3>${a.t}</h3><p>${a.d}</p><div class="f"><span>◦ ${a.where}</span><a href="#">Đăng ký →</a></div></div></article>`).join('');
+  const imgs = [...document.querySelectorAll('#stick img')];
+  const lbls = ['Ảnh tư liệu · Dăm trầm trên tay', 'Ảnh tư liệu · Đục tách gỗ trắng', 'Ảnh tư liệu · Xưởng Vạn Thắng', 'Ảnh minh họa · Trầm trong đời sống'];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const s = +e.target.dataset.step; imgs.forEach(im => im.classList.toggle('on', +im.dataset.i === s)); document.getElementById('stick-lbl').textContent = lbls[s]; } }), { rootMargin: '-45% 0px -45% 0px' });
+  document.querySelectorAll('.chap').forEach(c => io.observe(c));
+  const A = XT.articles;
+  document.getElementById('films').innerHTML = [A[2], A[0], A[1]].map((a, i) => `<a href="#" class="film rv d${i}">${a.video ? '<video src="assets/video/sorting-chips.mp4" poster="assets/img/artisan-chips.jpg" autoplay muted loop playsinline></video>' : `<img src="${I + a.img}" alt="" loading="lazy">`}<div class="cap"><small>${a.cat}${a.video ? ' · Video' : ''}</small><h3>${a.t}</h3><span class="meta">${a.meta}</span></div></a>`).join('');
+  XT.init({ limit: 8, card: p => `<article class="pcard"><a href="#" class="ph"><img src="${I + p.img}" alt="${p.name}" loading="lazy"></a><div class="bd"><span class="ln">${p.line}</span><h4>${p.name}</h4><span class="spec">${p.spec}</span><div class="pr">${p.price ? `<span class="price">${p.from ? '<small>từ </small>' : ''}${XT.fmt(p.price)}</span><button class="add" data-add="${p.name}">Thêm vào giỏ</button>` : `<a href="#" class="consult">Liên hệ tư vấn →</a>`}</div></div></article>` });
+
+  /* ===== Khói sống trên ảnh hero ===== */
+  (function () {
+    const hero = document.getElementById('khoi-1'), img = document.getElementById('heroImg'), cv = document.getElementById('smoke'), ctx = cv.getContext('2d');
+    // Vị trí đĩa trầm trong ảnh gốc (tỷ lệ) — ngang / dọc
+    const SRC = { land: { w: 1536, h: 1024, x: .565, y: .775, px: 62 }, port: { w: 1024, h: 1536, x: .31, y: .80, px: 50 } };
+    let W, H, ox, oy, dpr = Math.min(devicePixelRatio, 2), wind = 0, mx = -1, my = -1, parts = [], run = true;
+    function layout() {
+      W = hero.clientWidth; H = hero.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const s = innerWidth <= 760 ? SRC.port : SRC.land;
+      const sc = Math.max(W / s.w, H / s.h), iw = s.w * sc, ih = s.h * sc;
+      const offX = (W - iw) * (s.px / 100), offY = (H - ih) * .5;
+      ox = offX + s.x * iw; oy = offY + s.y * ih;
+      const pw = Math.min(iw * .2, 380);
+      ['pl1', 'pl2', 'pl3'].forEach((id, i) => { const p = document.getElementById(id); p.style.setProperty('--w', pw * (1 + i * .12) + 'px'); p.style.left = ox + 'px'; p.style.top = (oy - pw * 1.5 * (1 + i * .12)) + 'px'; });
+    }
+    function spawn(x, y, big) {
+      parts.push({ x: x + (Math.random() - .5) * 6, y, vx: (Math.random() - .5) * .25, vy: -(.55 + Math.random() * .6), r: big ? 14 : 3 + Math.random() * 3, gr: big ? .5 : .28 + Math.random() * .22, a: 0, max: big ? .05 : .035 + Math.random() * .035, life: 0, ttl: big ? 160 : 260 + Math.random() * 200, ph: Math.random() * 6.28 });
+    }
+    let t = 0;
+    function tick() {
+      if (!run) return requestAnimationFrame(tick);
+      t++; ctx.clearRect(0, 0, W, H);
+      if (t % 2 === 0) spawn(ox, oy - 8);
+      wind += (((mx < 0 ? 0 : (mx - ox) / W)) * .8 - wind) * .02;
+      ctx.globalCompositeOperation = 'source-over';
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i]; p.life++;
+        const k = p.life / p.ttl;
+        p.vx += Math.sin(p.life * .03 + p.ph + p.y * .01) * .018 + wind * .03;
+        if (mx > 0) { const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy; if (d2 < 9000) { p.vx += dx / Math.sqrt(d2 + 1) * .25; } }
+        p.vx *= .985; p.x += p.vx; p.y += p.vy; p.vy *= .998; p.r += p.gr;
+        p.a = k < .12 ? p.max * k / .12 : p.max * Math.pow(1 - (k - .12) / .88, 1.6);
+        if (p.life > p.ttl) { parts.splice(i, 1); continue; }
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+        g.addColorStop(0, `rgba(240,232,220,${p.a})`); g.addColorStop(1, 'rgba(240,232,220,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    hero.addEventListener('mousemove', e => { const r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; if (Math.random() < .35) spawn(mx, my, true); });
+    hero.addEventListener('mouseleave', () => { mx = my = -1; });
+    new IntersectionObserver(es => run = es[0].isIntersecting).observe(hero);
+    addEventListener('resize', layout); layout(); tick();
+  })();
+</script>
+<script src="assets/js/switcher.js"></script>
+</body>
+</html>

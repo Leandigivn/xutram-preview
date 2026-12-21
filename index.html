@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Xứ Trầm — Trang chủ</title>
+<script>
+  const versions = ['b2', 'b3'];
+  const requested = new URLSearchParams(location.search).get('v');
+  let last = null;
+  try { last = localStorage.getItem('xt-direction'); } catch (e) {}
+  const pick = versions.includes(requested) ? requested : versions.includes(last) ? last : 'b2';
+  location.replace(pick + '.html' + location.hash);
+</script>
+</head>
+<body></body>
+</html>
