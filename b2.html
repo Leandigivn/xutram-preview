@@ -16,9 +16,9 @@
 .hero::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(18,15,13,.82) 0%,rgba(18,15,13,.35) 40%,transparent 62%),linear-gradient(0deg,rgba(18,15,13,.7),transparent 30%)}
 .plume{position:absolute;z-index:1;width:var(--w,22vw);mix-blend-mode:screen;pointer-events:none;opacity:0;transform-origin:50% 100%}
 .plume img{width:100%;display:block}
-.plume.p1{animation:sway1 11s ease-in-out infinite,fadeP 11s ease-in-out infinite}
-.plume.p2{animation:sway2 13s ease-in-out infinite 3s,fadeP 13s ease-in-out infinite 3s}
-.plume.p3{animation:sway1 15s ease-in-out infinite 7s reverse,fadeP 15s ease-in-out infinite 7s}
+.plume.p1{animation:sway1 26s ease-in-out infinite,fadeP 26s ease-in-out infinite}
+.plume.p2{animation:sway2 30s ease-in-out infinite 8s,fadeP 30s ease-in-out infinite 8s}
+.plume.p3{animation:sway1 34s ease-in-out infinite 17s reverse,fadeP 34s ease-in-out infinite 17s}
 @keyframes sway1{0%{transform:translate(-50%,0) scale(.9,.85) skewX(0)}50%{transform:translate(-46%,-6%) scale(1,1.05) skewX(4deg)}100%{transform:translate(-50%,-12%) scale(1.05,1.15) skewX(-2deg)}}
 @keyframes sway2{0%{transform:translate(-50%,0) scale(-.85,.8) skewX(0)}50%{transform:translate(-54%,-5%) scale(-1,1) skewX(-5deg)}100%{transform:translate(-50%,-10%) scale(-1.05,1.12) skewX(2deg)}}
 @keyframes fadeP{0%,100%{opacity:0}30%,60%{opacity:.42}}
@@ -43,7 +43,7 @@
 .door > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:brightness(.62) saturate(.85);transition:filter 1s,transform 1.6s var(--ease)}
 .door::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 30%,rgba(18,15,13,.95))}
 .door:hover > img{filter:brightness(.85) saturate(1);transform:scale(1.05)}
-.door .plm{position:absolute;left:50%;bottom:40%;width:70%;transform:translateX(-50%) translateY(30%);mix-blend-mode:screen;opacity:0;transition:opacity 1.2s,transform 2.4s var(--ease);z-index:0;pointer-events:none}
+.door .plm{position:absolute;left:50%;bottom:40%;width:70%;transform:translateX(-50%) translateY(30%);mix-blend-mode:screen;opacity:0;transition:opacity 2.4s,transform 5s var(--ease);z-index:0;pointer-events:none}
 .door:hover .plm{opacity:.55;transform:translateX(-50%) translateY(0)}
 .door .n{font:italic 400 18px var(--serif);color:var(--gold);position:relative}
 .door h3{font:300 54px/1 var(--serif);margin:6px 0 12px;position:relative}
@@ -326,21 +326,21 @@
       ['pl1', 'pl2', 'pl3'].forEach((id, i) => { const p = document.getElementById(id); p.style.setProperty('--w', pw * (1 + i * .12) + 'px'); p.style.left = ox + 'px'; p.style.top = (oy - pw * 1.5 * (1 + i * .12)) + 'px'; });
     }
     function spawn(x, y, big) {
-      parts.push({ x: x + (Math.random() - .5) * 6, y, vx: (Math.random() - .5) * .25, vy: -(.55 + Math.random() * .6), r: big ? 14 : 3 + Math.random() * 3, gr: big ? .5 : .28 + Math.random() * .22, a: 0, max: big ? .05 : .035 + Math.random() * .035, life: 0, ttl: big ? 160 : 260 + Math.random() * 200, ph: Math.random() * 6.28 });
+      parts.push({ x: x + (Math.random() - .5) * 6, y, vx: (Math.random() - .5) * .1, vy: -(.2 + Math.random() * .18), r: big ? 14 : 3 + Math.random() * 3, gr: big ? .22 : .11 + Math.random() * .08, a: 0, max: big ? .035 : .03 + Math.random() * .03, life: 0, ttl: big ? 320 : 640 + Math.random() * 360, ph: Math.random() * 6.28 });
     }
     let t = 0;
     function tick() {
       if (!run) return requestAnimationFrame(tick);
       t++; ctx.clearRect(0, 0, W, H);
-      if (t % 2 === 0) spawn(ox, oy - 8);
-      wind += (((mx < 0 ? 0 : (mx - ox) / W)) * .8 - wind) * .02;
+      if (t % 4 === 0) spawn(ox, oy - 8);
+      wind += (((mx < 0 ? 0 : (mx - ox) / W)) * .5 - wind) * .008;
       ctx.globalCompositeOperation = 'source-over';
       for (let i = parts.length - 1; i >= 0; i--) {
         const p = parts[i]; p.life++;
         const k = p.life / p.ttl;
-        p.vx += Math.sin(p.life * .03 + p.ph + p.y * .01) * .018 + wind * .03;
-        if (mx > 0) { const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy; if (d2 < 9000) { p.vx += dx / Math.sqrt(d2 + 1) * .25; } }
-        p.vx *= .985; p.x += p.vx; p.y += p.vy; p.vy *= .998; p.r += p.gr;
+        p.vx += Math.sin(p.life * .012 + p.ph + p.y * .006) * .007 + wind * .012;
+        if (mx > 0) { const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy; if (d2 < 9000) { p.vx += dx / Math.sqrt(d2 + 1) * .06; } }
+        p.vx *= .99; p.x += p.vx; p.y += p.vy; p.vy *= .999; p.r += p.gr;
         p.a = k < .12 ? p.max * k / .12 : p.max * Math.pow(1 - (k - .12) / .88, 1.6);
         if (p.life > p.ttl) { parts.splice(i, 1); continue; }
         const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
@@ -349,12 +349,11 @@
       }
       requestAnimationFrame(tick);
     }
-    hero.addEventListener('mousemove', e => { const r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; if (Math.random() < .35) spawn(mx, my, true); });
+    hero.addEventListener('mousemove', e => { const r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; if (Math.random() < .12) spawn(mx, my, true); });
     hero.addEventListener('mouseleave', () => { mx = my = -1; });
     new IntersectionObserver(es => run = es[0].isIntersecting).observe(hero);
     addEventListener('resize', layout); layout(); tick();
   })();
 </script>
-<script src="assets/js/switcher.js"></script>
 </body>
 </html>
